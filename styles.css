@@ -1,0 +1,271 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+#app {
+  height: 100%;
+}
+
+.circuit-workbench {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 100%;
+  background: #0b1220;
+  color: #e2e8f0;
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.cw-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #1e293b;
+  background: #0f172a;
+}
+
+.cw-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cw-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+}
+
+.cw-readout {
+  min-width: 5.5em;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cw-button {
+  appearance: none;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 5px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cw-button:hover:not(:disabled) {
+  background: #273449;
+}
+
+.cw-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.cw-button.cw-primary {
+  background: #0369a1;
+  border-color: #0284c7;
+}
+
+.cw-button.is-armed {
+  outline: 2px solid #38bdf8;
+}
+
+.cw-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.cw-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  width: 180px;
+  padding: 12px;
+  border-right: 1px solid #1e293b;
+  background: #0f172a;
+}
+
+.cw-heading {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cw-part {
+  text-align: left;
+  cursor: grab;
+}
+
+.cw-part.is-armed {
+  outline: 2px solid #38bdf8;
+}
+
+.cw-help {
+  margin: auto 0 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cw-board-wrap {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 20px;
+}
+
+.cw-board {
+  display: block;
+  border-radius: 8px;
+  background-color: #0b1220;
+  background-image: radial-gradient(circle, #334155 1px, transparent 1.5px);
+  background-size: 40px 40px;
+  background-position: 20px 20px;
+  touch-action: none;
+  user-select: none;
+}
+
+.cw-board.is-placing {
+  cursor: crosshair;
+}
+
+.cw-main {
+  fill: #1e293b;
+  stroke: #475569;
+  stroke-width: 1.5;
+}
+
+.cw-node {
+  cursor: grab;
+}
+
+.cw-node.is-selected .cw-main {
+  stroke: #38bdf8;
+  stroke-width: 2.5;
+}
+
+.cw-label {
+  fill: #e2e8f0;
+  font-size: 15px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.cw-caption {
+  fill: #64748b;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.cw-value {
+  fill: #64748b;
+  font-size: 18px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.cw-value.is-high {
+  fill: #4ade80;
+}
+
+.cw-lamp {
+  fill: #1e293b;
+  stroke: #475569;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.cw-lamp.is-high {
+  fill: #facc15;
+  stroke: #fde047;
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.7));
+}
+
+.cw-state {
+  fill: #64748b;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.cw-state.is-high {
+  fill: #facc15;
+}
+
+.cw-pin {
+  fill: #1e293b;
+  stroke: #94a3b8;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.cw-pin.is-high {
+  fill: #4ade80;
+  stroke: #bbf7d0;
+}
+
+.cw-pin.is-armed {
+  stroke: #38bdf8;
+  stroke-width: 3;
+}
+
+.cw-pin-hit {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+.cw-wire-line {
+  fill: none;
+  stroke: #64748b;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.cw-wire.is-high .cw-wire-line {
+  stroke: #4ade80;
+}
+
+.cw-wire.is-selected .cw-wire-line {
+  stroke: #38bdf8;
+}
+
+.cw-wire-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12;
+  cursor: pointer;
+}
+
+.cw-pending {
+  stroke: #38bdf8;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+
+.cw-status {
+  min-height: 34px;
+  padding: 8px 14px;
+  border-top: 1px solid #1e293b;
+  background: #0f172a;
+  color: #94a3b8;
+  font-size: 13px;
+}
