@@ -157,6 +157,18 @@
     return next;
   }
 
+  // Ticks until the state stops changing so edits show their result immediately. Oscillators
+  // never settle, so the tick cap bounds the work.
+  function settle(circuit, current, maxTicks = 64) {
+    let state = current;
+    for (let i = 0; i < maxTicks; i++) {
+      const next = tick(circuit, state);
+      if (JSON.stringify(next) === JSON.stringify(state)) return state;
+      state = next;
+    }
+    return state;
+  }
+
   function serializeCircuit(circuit) {
     return JSON.stringify(
       {
@@ -579,7 +591,7 @@
 
     function apply(next, persist = true) {
       circuit = next;
-      sim = createSimulationState(next, sim);
+      sim = settle(next, createSimulationState(next, sim));
       pending = null;
       if (persist) saveCircuit(circuit);
       render();
